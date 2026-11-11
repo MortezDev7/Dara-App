@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,12 +22,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.x7.dara.model.database.transaction.TransactionEntity
 import com.x7.dara.ui.theme.SurfacePrimary
-import com.x7.dara.ui.theme.SurfaceSecondary
 import com.x7.dara.ui.theme.TextPrimary
+import com.x7.dara.ui.theme.TextSecondary
 import com.x7.dara.ui.theme.TextTertiary
 import com.x7.dara.utils.money.MoneyUtils.formatAmount
 
@@ -35,18 +37,23 @@ fun TransactionRow(
     transaction: TransactionEntity,
     categoryName: String,
     iconRes: Int?,
-    onClick: () -> Unit,
     iconColor: Color,
-    modifier: Modifier = Modifier
+    totalAmount: Long,
+    onClick: () -> Unit,
 ) {
+    val percentage = calculateTransactionPercentage(
+        transactionAmount = transaction.amount,
+        totalAmount = totalAmount
+    )
+
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(SurfacePrimary)
             .clickable(onClick = onClick)
             .heightIn(min = 64.dp)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 15.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (iconRes != null) {
@@ -54,7 +61,7 @@ fun TransactionRow(
                 painter = painterResource(id = iconRes),
                 contentDescription = null,
                 tint = iconColor,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(25.dp)
             )
         } else {
             Box(
@@ -65,22 +72,44 @@ fun TransactionRow(
             )
         }
 
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(7.dp))
 
         Text(
             text = categoryName,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
-            color = TextPrimary
+            color = TextPrimary,
+            modifier = Modifier.weight(1f)
         )
 
-        Spacer(Modifier.weight(1f))
+        val percentText = String.format(java.util.Locale("fa", "IR"), "%.0f", percentage) + "%"
+
+        Text(
+            text = percentText,
+            modifier = Modifier.width(64.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = TextSecondary,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Left,
+            maxLines = 1
+        )
 
         Text(
             text = "${transaction.amount.formatAmount()} ریال",
-            fontSize = 14.sp,
+            modifier = Modifier.width(120.dp),
+            fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            color = TextPrimary
+            color = TextPrimary,
+            textAlign = TextAlign.End,
+            maxLines = 1
         )
     }
+}
+
+private fun calculateTransactionPercentage(
+    transactionAmount: Long,
+    totalAmount: Long
+): Double {
+    if (totalAmount <= 0L) return 0.0
+    return transactionAmount.toDouble() / totalAmount.toDouble() * 100
 }

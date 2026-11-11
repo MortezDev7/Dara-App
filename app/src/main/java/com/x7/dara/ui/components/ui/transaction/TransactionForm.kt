@@ -96,7 +96,7 @@ fun TransactionForm(
                 start = 56.dp,
                 end = 56.dp,
                 top = 8.dp,
-                bottom = (bottomInset - 10.dp).coerceAtLeast(0.dp)
+                bottom = (bottomInset - 10.dp).coerceAtLeast(20.dp)
             )
         )
     }

@@ -9,6 +9,8 @@ object MoneyUtils {
 
     fun String.toPersianDigits(): String =
         map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("")
+
+
     fun normalizeDigits(value: String): String {
         return value
             .replace('۰', '0')

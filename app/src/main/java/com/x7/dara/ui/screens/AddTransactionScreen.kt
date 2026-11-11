@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.x7.dara.ui.components.AccountSelectDialog
+import com.x7.dara.ui.components.ui.account.AccountSelectDialog
 import com.x7.dara.ui.components.app.header.AppHeader
 import com.x7.dara.ui.components.app.header.AppTabs
 import com.x7.dara.ui.components.app.header.HeaderBackButton
@@ -75,15 +75,6 @@ fun AddTransactionScreen(
 
     BackHandler {
         goBackToHome()
-    }
-
-    LaunchedEffect(accounts) {
-        if (
-            selectedAccountId == -1L &&
-            accounts.isNotEmpty()
-        ) {
-            selectedAccountId = accounts.first().id
-        }
     }
 
     LaunchedEffect(Unit) {
@@ -295,7 +286,6 @@ fun AddTransactionScreen(
                 onDismiss = {
                     showAccountDialog = false
                 },
-                onAddAccount = { navController.navigate("addAccountScreen") }
             )
         }
     }

@@ -1,4 +1,4 @@
-package com.x7.dara.ui.components
+package com.x7.dara.ui.components.ui.account
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -33,7 +33,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.x7.dara.R
 import com.x7.dara.model.database.account.AccountEntity
-import com.x7.dara.ui.theme.BrandPrimary
 import com.x7.dara.ui.theme.ErrorPrimary
 import com.x7.dara.ui.theme.Overlay60
 import com.x7.dara.ui.theme.SurfacePrimary
@@ -46,7 +45,6 @@ fun AccountSelectDialog(
     totalBalance: Long,
     onConfirm: (Long) -> Unit,
     onDismiss: () -> Unit,
-    onAddAccount : () -> Unit,
     showTotal: Boolean = true
 ) {
 
@@ -89,7 +87,7 @@ fun AccountSelectDialog(
                 Column(
                     modifier = Modifier
                         .weight(1f, fill = false)
-                        .heightIn(max = 400.dp)
+                        .heightIn(max = 300.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
                     if (showTotal) {
@@ -132,20 +130,6 @@ fun AccountSelectDialog(
                     }
 
                     Spacer(Modifier.weight(1f))
-
-                    TextButton(
-                        onClick = {
-                            onDismiss()
-                            onAddAccount()
-                        }
-                    ) {
-                        Text(
-                            text = "افزودن حساب",
-                            color = Overlay60,
-                            style = Typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
                 }
             }
         }
@@ -174,7 +158,6 @@ private fun TotalAccountRow(
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        // فقط خود آیکون، بدون Box و پس‌زمینه
         Image(
             painter = painterResource(id = R.drawable.kol2),
             contentDescription = "کل حساب‌ها",

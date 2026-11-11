@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
 
         splashScreen.setKeepOnScreenCondition {
-            !contentReady || SystemClock.uptimeMillis() - startTime < 1500
+            !contentReady || SystemClock.uptimeMillis() - startTime < 1000
         }
 
         splashScreen.setOnExitAnimationListener { splashProvider ->

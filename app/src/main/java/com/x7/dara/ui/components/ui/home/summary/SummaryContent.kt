@@ -32,6 +32,11 @@ fun SummaryContent(
     onTransactionClick: (TransactionEntity) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
+    val totalBalance = transactions.sumOf {
+        it.amount
+    }
+
     val collapseState = rememberCardCollapseState()
 
     val collapseProgress by animateFloatAsState(
@@ -82,6 +87,7 @@ fun SummaryContent(
                     iconColor = categoryColors[
                         transaction.categoryId
                     ] ?: Color.Gray,
+                    totalAmount = totalBalance ,
                     onClick = {
                         onTransactionClick(transaction)
                     }

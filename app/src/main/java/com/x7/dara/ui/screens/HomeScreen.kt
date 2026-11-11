@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,12 +24,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.x7.dara.ui.components.AccountSelectDialog
+import com.x7.dara.R
 import com.x7.dara.ui.components.app.header.AppHeader
 import com.x7.dara.ui.components.app.header.AppTabs
 import com.x7.dara.ui.components.app.header.HeaderBalance
 import com.x7.dara.ui.components.app.header.HeaderDropdownTitle
+import com.x7.dara.ui.components.app.header.HeaderIconButton
 import com.x7.dara.ui.components.app.header.HeaderScaffold
+import com.x7.dara.ui.components.ui.account.AccountSelectDialog
 import com.x7.dara.ui.components.ui.home.ExpenseContent
 import com.x7.dara.ui.components.ui.home.IncomeContent
 import com.x7.dara.ui.theme.SurfaceSecondary
@@ -37,6 +40,7 @@ import com.x7.dara.viewmodel.local.AccountViewModel
 
 @Composable
 fun HomeScreen(
+    onMenuClick : () -> Unit,
     initialType: Int,
     navController: NavController,
     viewModel: AccountViewModel = hiltViewModel()
@@ -144,6 +148,16 @@ fun HomeScreen(
                                 showAccountDialog = true
                             }
                         )
+                    },
+                    navigationIcon = {
+                        HeaderIconButton(
+                            iconRes = R.drawable.menu,
+                            contentDescription = "drawer",
+                            modifier = Modifier.size(25.dp)
+
+                        ) {
+                            onMenuClick()
+                        }
                     }
                 ) {
                     HeaderBalance(selectedBalance)
@@ -190,7 +204,6 @@ fun HomeScreen(
                 onDismiss = {
                     showAccountDialog = false
                 },
-                onAddAccount = { navController.navigate("addAccountScreen") }
             )
         }
     }

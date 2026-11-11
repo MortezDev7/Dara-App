@@ -60,11 +60,15 @@ fun HeaderBackButton(onClick: () -> Unit) {
 
 @Composable
 fun HeaderIconButton(
+    modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String,
     onClick: () -> Unit
 ) {
-    IconButton(onClick = onClick) {
+    IconButton(
+        onClick = onClick,
+        modifier = modifier
+    ) {
         Icon(
             painter = painterResource(iconRes),
             contentDescription = contentDescription,
@@ -85,8 +89,9 @@ fun HeaderBalance(balance: Long) {
         Text(
             text = "ریال",
             color = Color.White,
-            style = Typography.titleLarge,
-            modifier = Modifier.padding(start = 8.dp)
+            style = Typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 4.dp)
         )
     }
 }

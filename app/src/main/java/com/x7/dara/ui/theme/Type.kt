@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.x7.dara.R
 
-// Set of Material typography styles to start with
 val estedad = FontFamily(
     Font(R.font.estedad)
 )

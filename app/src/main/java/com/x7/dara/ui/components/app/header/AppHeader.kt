@@ -53,7 +53,7 @@ fun AppHeader(
             .background(BrandSecondary)
             .statusBarsPadding()
             .padding(top = topSpace, bottom = bottomPadding),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         HeaderTopRow(
             navigationIcon = navigationIcon,
@@ -81,7 +81,12 @@ private fun HeaderTopRow(
                 .padding(horizontal = 8.dp)
         ) {
             if (navigationIcon != null) {
-                Box(Modifier.align(Alignment.CenterStart)) { navigationIcon() }
+                Box(
+                    Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(start = 10.dp)
+
+                ) { navigationIcon() }
             }
             Box(Modifier.align(Alignment.Center)) { title() }
             if (actions != null) {

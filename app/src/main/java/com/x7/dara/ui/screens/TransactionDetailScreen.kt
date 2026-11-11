@@ -12,13 +12,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -113,36 +117,37 @@ fun TransactionDetailScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(20.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
                 Spacer(Modifier.height(40.dp))
 
                 Text(
                     "مبلغ",
-                    style = Typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium
                 )
 
                 Spacer(Modifier.height(15.dp))
 
                 Text(
                     text = transaction?.amount
-                        ?.let { "$it تومان" }
+                        ?.let { "$it ریال" }
                         ?: "نامشخص",
-                    style = Typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold
                 )
 
                 Spacer(Modifier.height(40.dp))
 
-                if (transaction?.description != null){
+                if (transaction?.description != null) {
                     Text(
                         "توضیحات",
-                        style = Typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                     Spacer(Modifier.height(15.dp))
 
                     Text(
                         text = transaction.description,
-                        style = Typography.titleMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(40.dp))
@@ -150,7 +155,7 @@ fun TransactionDetailScreen(
 
                 Text(
                     "دسته‌بندی",
-                    style = Typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium,
                 )
 
                 Spacer(Modifier.height(15.dp))
@@ -171,7 +176,7 @@ fun TransactionDetailScreen(
 
                     Text(
                         text = categoryName,
-                        style = Typography.titleMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -179,7 +184,7 @@ fun TransactionDetailScreen(
                 Spacer(Modifier.height(40.dp))
 
                 Text(
-                    "تاریخ", style = Typography.titleMedium,
+                    "تاریخ", style = MaterialTheme.typography.titleMedium,
                 )
 
                 Spacer(Modifier.height(15.dp))
@@ -188,7 +193,7 @@ fun TransactionDetailScreen(
                     text = transaction?.date
                         ?.let { PersianDateUtils.formatDateTime(it) }
                         ?: "نامشخص",
-                    style = Typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold
                 )
 
@@ -201,14 +206,15 @@ fun TransactionDetailScreen(
                         navController.popBackStack()
                     }
                 ) {
-                    Icon(painter = painterResource(R.drawable.trash), "",
+                    Icon(
+                        painter = painterResource(R.drawable.trash), "",
                         modifier = Modifier.size(20.dp),
                         tint = ErrorPrimary
-                        )
+                    )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         "حدف تراکنش",
-                        style = Typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = ErrorPrimary
                     )

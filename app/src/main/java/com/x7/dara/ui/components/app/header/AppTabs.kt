@@ -21,19 +21,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
     @Composable
     fun AppTabs(
+        boxWidth : Dp = 136.dp,
         firstTitle : String = "دخل",
         secondTitle : String = "خرج",
+        thirdTitle: String? = null,
         selectedIndex: Int,
         onSelect: (Int) -> Unit
     ) {
 
         val tabPositions = remember {
-            mutableStateListOf(0, 0)
+            mutableStateListOf(0, 0,0)
         }
 
         val indicatorX by animateIntAsState(
@@ -79,6 +82,21 @@ import kotlin.math.roundToInt
                             it.positionInParent().x.roundToInt()
                     }
                 )
+
+                if (thirdTitle != null) {
+                    HeaderTab(
+                        title = thirdTitle,
+                        selected = selectedIndex == 2,
+                        onClick = {
+                            onSelect(2)
+                        },
+                        modifier = Modifier.onGloballyPositioned {
+
+                            tabPositions[2] =
+                                it.positionInParent().x.roundToInt()
+                        }
+                    )
+                }
             }
 
             Box(
@@ -87,7 +105,7 @@ import kotlin.math.roundToInt
                     .absoluteOffset {
                         IntOffset(indicatorX, 0)
                     }
-                    .width(136.dp)
+                    .width(boxWidth)
                     .height(2.dp)
                     .background(Color.White)
             )

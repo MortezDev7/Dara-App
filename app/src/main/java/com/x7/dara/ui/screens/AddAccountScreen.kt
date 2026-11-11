@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,13 +20,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.x7.dara.R
-import com.x7.dara.model.database.account.AccountType
-import com.x7.dara.ui.components.app.AddButton
 import com.x7.dara.ui.components.app.AppMessage
 import com.x7.dara.ui.components.app.AppMessageData
 import com.x7.dara.ui.components.app.AppMessageType
@@ -34,6 +35,7 @@ import com.x7.dara.ui.components.app.header.HeaderScaffold
 import com.x7.dara.ui.components.app.header.HeaderTitle
 import com.x7.dara.ui.components.ui.transaction.AmountField
 import com.x7.dara.ui.components.ui.transaction.NoteField
+import com.x7.dara.ui.components.ui.transaction.SubmitButton
 import com.x7.dara.ui.theme.SurfaceSecondary
 import com.x7.dara.ui.theme.Typography
 import com.x7.dara.viewmodel.local.AccountViewModel
@@ -43,6 +45,11 @@ fun AddAccountScreen(
     navController: NavController,
     vm: AccountViewModel = hiltViewModel()
 ) {
+    val density = LocalDensity.current
+    val bottomInset = with(density) {
+        WindowInsets.navigationBars.getBottom(this).toDp()
+    }
+
     var message by remember {
         mutableStateOf<AppMessageData?>(null)
     }
@@ -120,10 +127,14 @@ fun AddAccountScreen(
                 }
             }
 
-            AddButton(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(bottom = 24.dp),
+            SubmitButton(
+                text = "ثبت",
+                modifier = Modifier.padding(
+                    start = 56.dp,
+                    end = 56.dp,
+                    top = 8.dp,
+                    bottom = (bottomInset - 10.dp).coerceAtLeast(20.dp),
+                ),
                 onClick = {
                     when {
                         name.isBlank() -> {
@@ -160,7 +171,6 @@ fun AddAccountScreen(
             )
         }
 
-        // پیام روی صفحه قرار می‌گیرد و فضای دکمه را تغییر نمی‌دهد.
         AppMessage(
             message = message,
             onDismiss = { message = null },
